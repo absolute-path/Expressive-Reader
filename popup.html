@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EchoCast Settings</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 10v4" />
+            <path d="M8 7v10" />
+            <path d="M12 4v16" />
+            <path d="M16 7v10" />
+            <path d="M20 10v4" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">EchoCast</h1>
+          <p class="brand-subtitle">Expressive Reader</p>
+        </div>
+      </div>
+      <span class="version-pill">v0.1</span>
+    </header>
+
+    <form id="settingsForm" class="settings-form" novalidate>
+      <section class="card">
+        <div class="field">
+          <label class="field-label" for="ttsProvider">TTS Provider</label>
+          <div class="select-wrap">
+            <select id="ttsProvider" name="ttsProvider" class="control">
+              <option value="gemini">Gemini (Default)</option>
+              <option value="elevenlabs">ElevenLabs</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="geminiApiKey">Gemini API Key</label>
+          <div class="input-group">
+            <input
+              id="geminiApiKey"
+              name="geminiApiKey"
+              type="password"
+              class="control control-with-btn"
+              placeholder="AIza..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button
+              type="button"
+              class="icon-btn"
+              data-toggle-for="geminiApiKey"
+              aria-label="Show Gemini API key"
+              aria-pressed="false"
+              title="Toggle visibility"
+            >
+              <svg class="icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg class="icon-eye-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                <line x1="2" y1="2" x2="22" y2="22" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="elevenlabsGroup" class="field is-hidden">
+          <label class="field-label" for="elevenlabsApiKey">ElevenLabs API Key</label>
+          <div class="input-group">
+            <input
+              id="elevenlabsApiKey"
+              name="elevenlabsApiKey"
+              type="password"
+              class="control control-with-btn"
+              placeholder="sk_..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button
+              type="button"
+              class="icon-btn"
+              data-toggle-for="elevenlabsApiKey"
+              aria-label="Show ElevenLabs API key"
+              aria-pressed="false"
+              title="Toggle visibility"
+            >
+              <svg class="icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg class="icon-eye-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                <line x1="2" y1="2" x2="22" y2="22" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="field">
+          <label class="field-label" for="defaultVoice">Default Narrator Voice</label>
+          <div class="select-wrap">
+            <select id="defaultVoice" name="defaultVoice" class="control">
+              <option value="Kore">Kore — Balanced &amp; Clear</option>
+              <option value="Aoede">Aoede — Warm &amp; Expressive</option>
+              <option value="Puck">Puck — Bright &amp; Energetic</option>
+              <option value="Fenrir">Fenrir — Deep &amp; Resonant</option>
+              <option value="Charon">Charon — Calm &amp; Authoritative</option>
+              <option value="Leda">Leda — Soft &amp; Conversational</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="expressivenessLabel">Expressiveness</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="expressivenessLabel">
+            <label class="segmented-option">
+              <input type="radio" name="expressiveness" value="subtle" />
+              <span>Subtle</span>
+            </label>
+            <label class="segmented-option">
+              <input type="radio" name="expressiveness" value="natural" checked />
+              <span>Natural</span>
+            </label>
+            <label class="segmented-option">
+              <input type="radio" name="expressiveness" value="dramatic" />
+              <span>Dramatic</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-compact">
+        <label class="toggle-row" for="showFloatingButton">
+          <span class="toggle-text">Show floating play button on text selection</span>
+          <span class="switch">
+            <input id="showFloatingButton" name="showFloatingButton" type="checkbox" checked />
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </section>
+
+      <footer class="actions">
+        <span id="saveStatus" class="save-status" role="status" aria-live="polite">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span>Saved</span>
+        </span>
+        <button id="saveBtn" type="submit" class="btn-primary">Save Settings</button>
+      </footer>
+    </form>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
